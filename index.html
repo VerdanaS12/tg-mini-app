@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Олександра - Послуги</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            padding: 0;
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 0;
+        }
+
+        .header {
+            padding: 20px 16px 16px;
+            text-align: center;
+            background: var(--tg-theme-bg-color, #ffffff);
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            overflow: hidden;
+            background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-placeholder {
+            font-size: 36px;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--tg-theme-text-color, #000000);
+        }
+
+        .header-subtitle {
+            font-size: 14px;
+            color: var(--tg-theme-hint-color, #999999);
+            line-height: 1.4;
+        }
+
+        .services {
+            padding: 8px 0;
+        }
+
+        .service-card {
+            background: var(--tg-theme-bg-color, #ffffff);
+            margin: 0;
+            padding: 16px;
+            border-top: 0.5px solid var(--tg-theme-section-separator-color, #e7e7e7);
+            cursor: pointer;
+            transition: background 0.15s ease;
+            position: relative;
+        }
+
+        .service-card:active {
+            background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+        }
+
+        .service-card.premium {
+            background: linear-gradient(135deg, 
+                var(--tg-theme-button-color, #3390ec) 0%, 
+                var(--tg-theme-button-color, #3390ec) 100%);
+            margin: 8px 16px;
+            border-radius: 12px;
+            border: none;
+            padding: 18px;
+        }
+
+        .service-card.premium .service-title,
+        .service-card.premium .service-description {
+            color: var(--tg-theme-button-text-color, #ffffff);
+        }
+
+        .service-card.premium .badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: var(--tg-theme-button-text-color, #ffffff);
+        }
+
+        .service-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .service-icon {
+            font-size: 24px;
+            margin-right: 12px;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+
+        .service-content {
+            flex: 1;
+        }
+
+        .service-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .service-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--tg-theme-text-color, #000000);
+            line-height: 1.3;
+        }
+
+        .badge {
+            background: var(--tg-theme-button-color, #3390ec);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .service-description {
+            font-size: 14px;
+            color: var(--tg-theme-hint-color, #999999);
+            line-height: 1.4;
+        }
+
+        .service-arrow {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--tg-theme-hint-color, #c8c8cc);
+            font-size: 18px;
+        }
+
+        .service-card.premium .service-arrow {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .section-divider {
+            height: 8px;
+            background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+        }
+
+        .footer {
+            padding: 20px 16px;
+            text-align: center;
+            color: var(--tg-theme-hint-color, #999999);
+            font-size: 13px;
+        }
+
+        /* Ripple effect */
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        .service-card:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .service-card.premium::before {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="avatar">
+                <img src="https://i.postimg.cc/Hnngh6NY/Gemini_Generated_Image_l73q80l73q80l73q.png" alt="Олександра">
+                <!-- Щоб додати фото, замініть рядок вище на: -->
+                <!-- <img src="your-photo.jpg" alt="Олександра"> -->
+            </div>
+            <div class="header-title">Олександра</div>
+            <div class="header-subtitle">Автоматизація бізнес-процесів</div>
+        </div>
+
+        <div class="services">
+            <div class="service-card" onclick="selectService('bot')">
+                <div class="service-header">
+                    <div class="service-icon">🤖</div>
+                    <div class="service-content">
+                        <div class="service-title-row">
+                            <div class="service-title">Чат-бот для Telegram</div>
+                        </div>
+                        <div class="service-description">Автоматизація комунікації з клієнтами 24/7</div>
+                    </div>
+                </div>
+                <div class="service-arrow">›</div>
+            </div>
+
+            <div class="service-card" onclick="selectService('miniapp')">
+                <div class="service-header">
+                    <div class="service-icon">📱</div>
+                    <div class="service-content">
+                        <div class="service-title-row">
+                            <div class="service-title">Telegram Mini App</div>
+                        </div>
+                        <div class="service-description">Повноцінний застосунок всередині Telegram</div>
+                    </div>
+                </div>
+                <div class="service-arrow">›</div>
+            </div>
+
+            <div class="service-card" onclick="selectService('taplink')">
+                <div class="service-header">
+                    <div class="service-icon">🔗</div>
+                    <div class="service-content">
+                        <div class="service-title-row">
+                            <div class="service-title">TapLink під фірмовий стиль</div>
+                        </div>
+                        <div class="service-description">Персональна landing-сторінка з вашим брендом</div>
+                    </div>
+                </div>
+                <div class="service-arrow">›</div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="services">
+            <div class="service-card premium" onclick="selectService('audit')">
+                <div class="service-header">
+                    <div class="service-icon">⭐</div>
+                    <div class="service-content">
+                        <div class="service-title-row">
+                            <div class="service-title">Аудит та автоматизація</div>
+                            <div class="badge">Краще</div>
+                        </div>
+                        <div class="service-description">Комплексний аналіз та оптимізація всіх бізнес-процесів</div>
+                    </div>
+                </div>
+                <div class="service-arrow">›</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Оберіть послугу для детальної інформації
+        </div>
+    </div>
+
+    <script>
+        // Ініціалізація Telegram Web App
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.enableClosingConfirmation();
+
+        // Встановлення кольорів теми
+        document.body.style.backgroundColor = tg.themeParams.bg_color || '#ffffff';
+
+        function selectService(serviceType) {
+            // Вібрація при натисканні (якщо доступно)
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('light');
+            }
+
+            // Тут ви можете додати логіку для кожної послуги
+            const messages = {
+                'bot': 'Ви обрали: Чат-бот для Telegram\n\nВартість: від 3000 грн\nТермін: 3-5 днів\n\nБажаєте обговорити деталі?',
+                'miniapp': 'Ви обрали: Telegram Mini App\n\nВартість: від 5000 грн\nТермін: 1-2 тижні\n\nБажаєте обговорити деталі?',
+                'taplink': 'Ви обрали: TapLink під фірмовий стиль\n\nВартість: від 2000 грн\nТермін: 2-3 дні\n\nБажаєте обговорити деталі?',
+                'audit': 'Ви обрали: Аудит та автоматизація (Рекомендовано!)\n\nВартість: від 8000 грн\nТермін: 2-3 тижні\n\nВключає повний аналіз бізнесу та індивідуальні рішення.\n\nБажаєте обговорити деталі?'
+            };
+
+            // Показати попередження або відправити дані в бота
+            tg.showConfirm(messages[serviceType], (confirmed) => {
+                if (confirmed) {
+                    // Відправити дані боту
+                    tg.sendData(JSON.stringify({
+                        service: serviceType,
+                        timestamp: new Date().toISOString()
+                    }));
+                }
+            });
+        }
+
+        // Показати кнопку "Назад" у Telegram
+        tg.BackButton.show();
+        tg.BackButton.onClick(() => {
+            tg.close();
+        });
+    </script>
+</body>
+</html>
