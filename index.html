@@ -98,7 +98,8 @@
         }
 
         .service-card.premium .service-title,
-        .service-card.premium .service-description {
+        .service-card.premium .service-description,
+        .service-card.premium .service-price {
             color: var(--tg-theme-button-text-color, #ffffff);
         }
 
@@ -153,6 +154,13 @@
             font-size: 14px;
             color: var(--tg-theme-hint-color, #999999);
             line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .service-price {
+            font-size: 13px;
+            color: var(--tg-theme-hint-color, #999999);
+            font-weight: 500;
         }
 
         .service-arrow {
@@ -210,21 +218,36 @@
             <div class="avatar">
                 <img src="https://i.postimg.cc/Hnngh6NY/Gemini_Generated_Image_l73q80l73q80l73q.png" alt="Олександра">
                 <!-- Щоб додати фото, замініть рядок вище на: -->
-                <!-- <img src="your-photo.jpg" alt="Олександра"> -->
+                <!-- <img src="https://i.postimg.cc/Hnngh6NY/Gemini_Generated_Image_l73q80l73q80l73q.png" alt="Олександра"> -->
             </div>
             <div class="header-title">Олександра</div>
             <div class="header-subtitle">Автоматизація бізнес-процесів</div>
         </div>
 
         <div class="services">
-            <div class="service-card" onclick="selectService('bot')">
+            <div class="service-card" onclick="selectService('bot-simple')">
                 <div class="service-header">
                     <div class="service-icon">🤖</div>
                     <div class="service-content">
                         <div class="service-title-row">
-                            <div class="service-title">Чат-бот для Telegram</div>
+                            <div class="service-title">Звичайний чат-бот</div>
                         </div>
-                        <div class="service-description">Автоматизація комунікації з клієнтами 24/7</div>
+                        <div class="service-description">Автоматизація базової комунікації з клієнтами</div>
+                        <div class="service-price">від 5 000 грн</div>
+                    </div>
+                </div>
+                <div class="service-arrow">›</div>
+            </div>
+
+            <div class="service-card" onclick="selectService('bot-complex')">
+                <div class="service-header">
+                    <div class="service-icon">🚀</div>
+                    <div class="service-content">
+                        <div class="service-title-row">
+                            <div class="service-title">Складний чат-бот</div>
+                        </div>
+                        <div class="service-description">Розширений функціонал, інтеграції, платежі</div>
+                        <div class="service-price">від 20 000 грн</div>
                     </div>
                 </div>
                 <div class="service-arrow">›</div>
@@ -238,6 +261,7 @@
                             <div class="service-title">Telegram Mini App</div>
                         </div>
                         <div class="service-description">Повноцінний застосунок всередині Telegram</div>
+                        <div class="service-price">20 000 грн / 500 USD</div>
                     </div>
                 </div>
                 <div class="service-arrow">›</div>
@@ -251,6 +275,7 @@
                             <div class="service-title">TapLink під фірмовий стиль</div>
                         </div>
                         <div class="service-description">Персональна landing-сторінка з вашим брендом</div>
+                        <div class="service-price">індивідуально</div>
                     </div>
                 </div>
                 <div class="service-arrow">›</div>
@@ -269,6 +294,7 @@
                             <div class="badge">Краще</div>
                         </div>
                         <div class="service-description">Комплексний аналіз та оптимізація всіх бізнес-процесів</div>
+                        <div class="service-price">індивідуально</div>
                     </div>
                 </div>
                 <div class="service-arrow">›</div>
@@ -276,7 +302,7 @@
         </div>
 
         <div class="footer">
-            Оберіть послугу для детальної інформації
+            Оберіть послугу для замовлення
         </div>
     </div>
 
@@ -295,22 +321,37 @@
                 tg.HapticFeedback.impactOccurred('light');
             }
 
-            // Тут ви можете додати логіку для кожної послуги
-            const messages = {
-                'bot': 'Ви обрали: Чат-бот для Telegram\n\nВартість: від 3000 грн\nТермін: 3-5 днів\n\nБажаєте обговорити деталі?',
-                'miniapp': 'Ви обрали: Telegram Mini App\n\nВартість: від 5000 грн\nТермін: 1-2 тижні\n\nБажаєте обговорити деталі?',
-                'taplink': 'Ви обрали: TapLink під фірмовий стиль\n\nВартість: від 2000 грн\nТермін: 2-3 дні\n\nБажаєте обговорити деталі?',
-                'audit': 'Ви обрали: Аудит та автоматизація (Рекомендовано!)\n\nВартість: від 8000 грн\nТермін: 2-3 тижні\n\nВключає повний аналіз бізнесу та індивідуальні рішення.\n\nБажаєте обговорити деталі?'
+            // Тексти для різних послуг
+            const serviceTexts = {
+                'bot-simple': 'чат-бот для Telegram (звичайний)\n\nВартість: від 5 000 грн',
+                'bot-complex': 'складний чат-бот для Telegram\n\nВартість: від 20 000 грн',
+                'miniapp': 'Telegram Mini App\n\nВартість: 20 000 грн / 500 USD',
+                'taplink': 'TapLink під фірмовий стиль',
+                'audit': 'Аудит та автоматизацію бізнес-процесів'
             };
 
-            // Показати попередження або відправити дані в бота
-            tg.showConfirm(messages[serviceType], (confirmed) => {
+            const serviceNames = {
+                'bot-simple': 'Звичайний чат-бот',
+                'bot-complex': 'Складний чат-бот',
+                'miniapp': 'Telegram Mini App',
+                'taplink': 'TapLink під фірмовий стиль',
+                'audit': 'Аудит та автоматизація'
+            };
+
+            // Формуємо текст повідомлення для Telegram
+            const message = `Доброго дня! Хочу замовити ${serviceTexts[serviceType]}.`;
+            const encodedMessage = encodeURIComponent(message);
+
+            // URL для відкриття чату з готовим повідомленням
+            const telegramUrl = `https://t.me/aleksatanaeva?text=${encodedMessage}`;
+
+            // Показуємо діалог підтвердження
+            const confirmMessage = `Ви обираєте:\n${serviceNames[serviceType]}\n\nНатисніть "Замовити" щоб перейти до чату та відправити заявку.`;
+
+            tg.showConfirm(confirmMessage, (confirmed) => {
                 if (confirmed) {
-                    // Відправити дані боту
-                    tg.sendData(JSON.stringify({
-                        service: serviceType,
-                        timestamp: new Date().toISOString()
-                    }));
+                    // Відкриваємо Telegram з готовим повідомленням
+                    tg.openTelegramLink(telegramUrl);
                 }
             });
         }
