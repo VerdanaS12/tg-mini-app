@@ -218,7 +218,7 @@
             <div class="avatar">
                 <img src="https://i.postimg.cc/Hnngh6NY/Gemini_Generated_Image_l73q80l73q80l73q.png" alt="Олександра">
                 <!-- Щоб додати фото, замініть рядок вище на: -->
-                <!-- <img src="https://i.postimg.cc/Hnngh6NY/Gemini_Generated_Image_l73q80l73q80l73q.png" alt="Олександра"> -->
+                <!-- <img src="your-photo.jpg" alt="Олександра"> -->
             </div>
             <div class="header-title">Олександра</div>
             <div class="header-subtitle">Автоматизація бізнес-процесів</div>
@@ -261,7 +261,7 @@
                             <div class="service-title">Telegram Mini App</div>
                         </div>
                         <div class="service-description">Повноцінний застосунок всередині Telegram</div>
-                        <div class="service-price">20 000 грн / 500 USD</div>
+                        <div class="service-price">від 20 000 грн</div>
                     </div>
                 </div>
                 <div class="service-arrow">›</div>
@@ -275,7 +275,7 @@
                             <div class="service-title">TapLink під фірмовий стиль</div>
                         </div>
                         <div class="service-description">Персональна landing-сторінка з вашим брендом</div>
-                        <div class="service-price">індивідуально</div>
+                        <div class="service-price">від 3 000 грн</div>
                     </div>
                 </div>
                 <div class="service-arrow">›</div>
@@ -345,8 +345,23 @@
             // URL для відкриття чату з готовим повідомленням
             const telegramUrl = `https://t.me/aleksatanaeva?text=${encodedMessage}`;
 
-            // Показуємо діалог підтвердження
-            const confirmMessage = `Ви обираєте:\n${serviceNames[serviceType]}\n\nНатисніть "Замовити" щоб перейти до чату та відправити заявку.`;
+            // Показуємо діалог підтвердження з детальною інформацією
+            let confirmMessage = `📋 Ви обираєте:\n${serviceNames[serviceType]}\n\n`;
+            
+            // Додаємо детальну інформацію для кожної послуги
+            if (serviceType === 'bot-simple') {
+                confirmMessage += `💰 Вартість: від 5 000 грн\n📦 Базовий функціонал\n⏱ Термін: 3-5 днів\n\n`;
+            } else if (serviceType === 'bot-complex') {
+                confirmMessage += `💰 Вартість: від 20 000 грн\n🚀 Розширений функціонал\n🔗 Інтеграції та платежі\n⏱ Термін: 1-2 тижні\n\n`;
+            } else if (serviceType === 'miniapp') {
+                confirmMessage += `💰 Вартість: від 20 000 грн\n📱 Повноцінний застосунок\n⏱ Термін: 1-2 тижні\n\n`;
+            } else if (serviceType === 'taplink') {
+                confirmMessage += `🔗 Персональна landing-сторінка\n🎨 Під ваш фірмовий стиль\n💰 Вартість: від 3 000 грн\n\n`;
+            } else if (serviceType === 'audit') {
+                confirmMessage += `⭐ РЕКОМЕНДОВАНО\n🔍 Комплексний аналіз автоматизацій\n⚙️ Оптимізація процесів\n💰 Вартість: індивідуально\n\n`;
+            }
+            
+            confirmMessage += `Натисніть "Гаразд" щоб перейти до чату та відправити заявку.`;
 
             tg.showConfirm(confirmMessage, (confirmed) => {
                 if (confirmed) {
